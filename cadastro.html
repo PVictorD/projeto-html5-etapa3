@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - Projeto HTML5</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav-container">
+    <h1 class="logo">Meu Projeto</h1>
+    <nav class="nav">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+          <a href="#">Projetos</a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Projeto A</a></li>
+            <li><a href="#">Projeto B</a></li>
+            <li><a href="#">Projeto C</a></li>
+          </ul>
+        </li>
+        <li><a href="cadastro.html">Cadastro</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="main container" id="app">
+  <h2 class="section-title">Cadastro</h2>
+  
+  <form class="form" @submit.prevent="submitForm">
+    <label>Nome:</label>
+    <input type="text" v-model="nome" placeholder="Digite seu nome" required>
+    <span class="erro">{{ erros.nome }}</span>
+
+    <label>Email:</label>
+    <input type="email" v-model="email" placeholder="Digite seu email" required>
+    <span class="erro">{{ erros.email }}</span>
+
+    <label>Senha:</label>
+    <input type="password" v-model="senha" placeholder="Digite sua senha" required>
+    <span class="erro">{{ erros.senha }}</span>
+
+    <label>CPF:</label>
+    <input type="text" v-model="cpf" placeholder="000.000.000-00" maxlength="14" required>
+    <span class="erro">{{ erros.cpf }}</span>
+
+    <button type="submit" class="btn-primary">Cadastrar</button>
+  </form>
+
+  <p v-if="mensagemSucesso" class="alert alert-success">{{ mensagemSucesso }}</p>
+</main>
+
+<footer class="footer">
+  <p>© 2025 Projeto HTML5. Todos os direitos reservados.</p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
